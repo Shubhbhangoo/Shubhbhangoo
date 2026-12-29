@@ -1,0 +1,14 @@
+{
+  "name": "rift-election-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Exhaustively explore a finite leader election and replay counterexamples",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "build": "node tools/build.js",
+    "check": "node bin/rift.js check",
+    "bench": "node tools/bench.js"
+  }
+}

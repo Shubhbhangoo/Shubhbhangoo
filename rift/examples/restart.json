@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "size": 5,
+  "fault": "volatile",
+  "actions": [
+    {
+      "type": "request",
+      "voter": "D",
+      "candidate": "A"
+    },
+    {
+      "type": "reply",
+      "voter": "D",
+      "candidate": "A"
+    },
+    {
+      "type": "request",
+      "voter": "E",
+      "candidate": "B"
+    },
+    {
+      "type": "reply",
+      "voter": "E",
+      "candidate": "B"
+    },
+    {
+      "type": "request",
+      "voter": "C",
+      "candidate": "A"
+    },
+    {
+      "type": "reply",
+      "voter": "C",
+      "candidate": "A"
+    },
+    {
+      "type": "restart",
+      "voter": "C"
+    },
+    {
+      "type": "request",
+      "voter": "C",
+      "candidate": "B"
+    },
+    {
+      "type": "reply",
+      "voter": "C",
+      "candidate": "B"
+    }
+  ]
+}

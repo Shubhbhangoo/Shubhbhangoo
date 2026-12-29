@@ -2,6 +2,8 @@
 
 <img src="https://raw.githubusercontent.com/Shubhbhangoo/Shubhbhangoo/main/assets/kinetic-hero-v4.svg" width="900" alt="Animated cinematic systems lab hero" />
 
+**RIFT** · Make two servers win the same election, then replay the fix. [Live demo](https://rift-election-lab.strollingdonkey16.chatgpt.site) · [Source](https://github.com/Shubhbhangoo/Shubhbhangoo/tree/main/rift)
+
 </div>
 
 ---

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0e12">
+  <meta name="description" content="Run an election model checker in your browser. Find the shortest path to split brain, inject faults, and replay a fix.">
+  <title>Rift · Election safety lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23b8f765' d='M9 2h13L9 17h7L0 30l5-12H0zM26 2h6L20 30H9L23 14h-7z'/%3E%3C/svg%3E">
+  <style>/* style */</style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <div class="brand"><svg viewBox="0 0 42 36" width="39" height="34" aria-hidden="true"><path fill="currentColor" d="M11 2h17L12 18h8L1 34l6-14H0zM32 2h10L29 34H13l17-17h-9z"/></svg>RIFT</div>
+    <span class="product">Election safety lab</span>
+    <div class="links">
+      <button id="guide" class="plain" aria-label="How it works" title="How it works"><i data-icon="book"></i><span>How it works</span></button>
+      <a class="plain" aria-label="View GitHub source" title="View GitHub source" href="https://github.com/Shubhbhangoo/Shubhbhangoo/tree/main/rift" target="_blank" rel="noreferrer"><i data-icon="git"></i><span>GitHub</span></a>
+      <button id="share" aria-label="Share replay" title="Share replay"><i data-icon="link"></i><span>Share replay</span></button>
+    </div>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="headline">
+    <div>
+      <h1>Split-brain debugger</h1>
+      <p>Find the shortest path to two leaders in one election.</p>
+    </div>
+    <div class="config">
+      <label class="select"><i data-icon="bolt"></i><select aria-label="Failure scenario" id="fault">
+        <option value="volatile">Lost vote on restart</option>
+        <option value="duplicate">Duplicate replies</option>
+        <option value="minority">Small quorum</option>
+      </select></label>
+      <label class="select"><select aria-label="Cluster size" id="size"><option value="3">3 nodes</option><option value="5" selected>5 nodes</option><option value="7">7 nodes</option></select></label>
+      <button id="search" class="bright"><i data-icon="scan"></i>Find failure</button>
+    </div>
+  </section>
+  <div class="lab">
+    <section class="network panel" aria-label="Election replay">
+      <div class="bar">
+        <h2><i data-icon="nodes"></i>Cluster</h2>
+        <div class="meta"><span>Term <b>1</b></span><span>Quorum <b id="threshold"></b></span></div>
+        <div class="switch">
+          <button id="faulty" aria-pressed="true">Faulty</button>
+          <button id="fixed" aria-pressed="false"><i data-icon="shield"></i>Patched</button>
+        </div>
+      </div>
+      <div class="stage">
+        <div id="graph"></div>
+        <div class="corners" aria-hidden="true"></div>
+      </div>
+      <div class="player">
+        <div class="transport">
+          <button class="plain" title="Previous step (left arrow)" aria-label="Previous step" id="prev"><i data-icon="prev"></i></button>
+          <button class="play" id="play"></button>
+          <button class="plain" title="Next step (right arrow)" aria-label="Next step" id="next"><i data-icon="next"></i></button>
+        </div>
+        <input id="scrub" aria-label="Replay step" type="range" min="0" step="1">
+        <span id="position"></span>
+        <button id="speed" title="Change playback speed" aria-label="Change playback speed">1×</button>
+      </div>
+    </section>
+    <section class="events panel">
+      <div class="bar">
+        <h2><i data-icon="list"></i>Event trace</h2><span id="count"></span>
+        <button class="plain" id="load" aria-label="Import trace" title="Import JSON trace"><i data-icon="upload"></i></button>
+        <input hidden type="file" id="file" accept=".json,application/json">
+        <button class="plain" id="save" aria-label="Export trace" title="Export JSON trace"><i data-icon="download"></i></button>
+      </div>
+      <div id="trace" role="group" aria-label="Jump to an event"></div>
+      <div class="editor"><button id="fork"><i data-icon="fork"></i>Branch from step</button></div>
+    </section>
+    <section class="verdict panel" id="outcome" aria-live="polite">
+      <div id="status-icon"></div><div><h2 id="status"></h2><p id="reason"></p></div>
+      <button id="repair"></button>
+    </section>
+  </div>
+  <section class="metrics">
+    <span><i data-icon="search"></i><strong id="method"></strong></span>
+    <div id="numbers"></div>
+    <button id="details" class="plain">Search details<i data-icon="info"></i></button>
+  </section>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="bar"><h2 id="dialog-title"></h2><button class="plain" id="close" aria-label="Close"><i data-icon="close"></i></button></div>
+  <div id="content"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>Enable JavaScript to run the model checker locally.</noscript>
+<script type="module">/* app */</script>
+</body>
+</html>
